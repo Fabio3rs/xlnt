@@ -475,6 +475,13 @@ public:
     void clear_formula();
 
     /// <summary>
+    /// Removes the formula and optionally defers workbook-wide formula garbage collection.
+    /// Pass false only for a batch operation and call worksheet::garbage_collect_formulae()
+    /// once after the batch.
+    /// </summary>
+    void clear_formula(bool garbage_collect);
+
+    /// <summary>
     /// Returns true if this cell has had a formula applied to it.
     /// </summary>
     bool has_formula() const;

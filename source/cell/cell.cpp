@@ -494,10 +494,18 @@ std::string cell::formula() const
 
 void cell::clear_formula()
 {
+    clear_formula(true);
+}
+
+void cell::clear_formula(bool garbage_collect)
+{
     if (has_formula())
     {
         d_->formula_.clear();
-        worksheet().garbage_collect_formulae();
+        if (garbage_collect)
+        {
+            worksheet().garbage_collect_formulae();
+        }
     }
 }
 
